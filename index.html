@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="JMNFRJuELLFBFSQAXnI4t0qVVzUx454-7z5Me9hCKXo" />
 <meta name="yandex-verification" content="0cee088f9d08b299" />
-<meta name="description" content="Закажи буст FACEIT: повышение ELO, прокачка уровня с 1 до 10, сезонная калибровка и игра в пати. NEXTBOOST — FACEIT Boost для Казахстана и СНГ.">
+<meta name="description" content="Закажи буст Faceit: повышение ЭЛО от 100 до 2800 и сезонная калибровка. NEXTBOOST — буст Faceit для Казахстана и СНГ.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://aldiken04.github.io/nextboost/">
 <style>
@@ -69,7 +69,7 @@ input[type=number]{width:100%;background:var(--s2);border:1px solid var(--bd);bo
 .opt{display:flex;gap:8px;align-items:center;border:1px solid var(--bd);background:var(--s2);padding:10px 14px;border-radius:12px;font-size:14px;cursor:pointer}
 .opt input{accent-color:var(--ac)}
 .sum{display:flex;flex-direction:column;justify-content:space-between}
-.price{font-size:56px;font-weight:900;letter-spacing:-.03em;color:var(--ac);margin:10px 0}
+.price{font-size:56px;font-weight:900;letter-spacing:-.03em;color:var(--ac);margin:10px 0}.price small{font-size:22px;font-weight:700;letter-spacing:0;color:var(--mu)}
 .sum ul{list-style:none;color:var(--mu);font-size:14px;display:grid;gap:8px;margin:14px 0 24px}
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px}
 .step{counter-increment:s;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:24px}
@@ -106,7 +106,7 @@ footer.f{border-top:1px solid var(--bd);padding:32px 0;color:var(--mu);font-size
 <h2>Что мы бустим</h2><p class="mu">Выбери услугу — цена посчитается автоматически.</p>
 <div class="grid">
 <div class="card"><small>Faceit</small><h3>ЭЛО и уровень</h3><p>Поднимем ЭЛО, уровень или количество побед. Играем соло или в лобби с тобой.</p><a href="#calc" data-go="elo">Заказать →</a></div>
-<div class="card"><small>Faceit</small><h3>Сезонная калибровка</h3><p>Пройдём калибровку нового сезона. Цена победы зависит от уровня: от 92 до 350 ₽.</p><a href="#calc" data-go="win">Заказать →</a></div>
+<div class="card"><small>Faceit</small><h3>Сезонная калибровка</h3><p>Пройдём калибровку нового сезона. Цена победы зависит от уровня: от 92 ₽ / 503 ₸ до 350 ₽ / 1 915 ₸.</p><a href="#calc" data-go="win">Заказать →</a></div>
 </div></div></section>
 
 <section id="calc" style="padding-top:0"><div class="w">
@@ -159,11 +159,12 @@ footer.f{border-top:1px solid var(--bd);padding:32px 0;color:var(--mu);font-size
 <script>
 const T={elo:{min:100,max:2800,step:1,d:[500,1000]},win:{min:0,max:100,step:1,d:[0,5]}};
 const TG="ald1xm";
+const KZT=5.47;
 const LV=[92,100,110,125,150,200,220,250,300,350];
 const BR=[[100,500,1000],[500,750,1100],[750,900,700],[900,1050,700],[1050,1200,740],[1200,1350,900],[1350,1530,1000],[1530,1750,1300],[1750,2000,2000],[2000,2200,2100],[2200,2400,2800],[2400,2600,3500],[2600,2800,4500]];
 const eloPrice=(a,b)=>BR.reduce((s,[x,y,p])=>s+Math.max(0,Math.min(b,y)-Math.max(a,x))/(y-x)*p,0);
 const $=i=>document.getElementById(i);let cur="elo";
-$("lv").innerHTML=LV.map((p,i)=>`<option value="${i+1}">${i+1} уровень — ${p} ₽ / победа</option>`).join("");
+$("lv").innerHTML=LV.map((p,i)=>`<option value="${i+1}">${i+1} уровень — ${p} ₽ / ${Math.round(p*KZT).toLocaleString("ru-RU")} ₸ за победу</option>`).join("");
 const fmt=n=>Math.round(n).toLocaleString("ru-RU");
 function setT(t){cur=t;const c=T[t];document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
  $("g1").style.display=t==="win"?"none":"";$("g3").style.display=t==="win"?"":"none";
@@ -174,7 +175,7 @@ function calc(){const c=T[cur];let a=+$("r1").value,b=+$("r2").value;
  const ok=Number.isFinite(a)&&Number.isFinite(b)&&a>=0&&b>a&&(cur==="win"||(a>=100&&b<=2800));
  $("v2").textContent=ok?"+"+fmt(b-a)+(cur==="win"?" поб.":" ЭЛО"):(cur==="win"?"проверьте значения":"ЭЛО от 100 до 2800");
  let k=1+($("o1").checked?.3:0)+($("o2").checked?.1:0)+($("o3").checked?.25:0);
- const w=cur==="win",pw=LV[+$("lv").value-1],base=w?(b-a)*pw:eloPrice(a,b);$("v3").textContent=pw+" ₽ / победа";$("pr").textContent=ok?fmt(base*k)+" ₽":"— ₽";
+ const w=cur==="win",pw=LV[+$("lv").value-1],base=w?(b-a)*pw:eloPrice(a,b);$("v3").textContent=pw+" ₽ / "+fmt(pw*KZT)+" ₸ за победу";$("pr").innerHTML=ok?fmt(base*k)+" ₽<small> / "+fmt(base*k*KZT)+" ₸</small>":"— ₽";
  const opts=[$("o1").checked&&"лобби",$("o2").checked&&"стрим",$("o3").checked&&"экспресс"].filter(Boolean).join(", ");
  const txt=ok?(w?`Здравствуйте! Хочу заказать сезонную калибровку Faceit: ${b} побед, ${$("lv").value} уровень.`:`Здравствуйте! Хочу заказать буст Faceit ЭЛО: ${a} → ${b}.`)+(opts?` Опции: ${opts}.`:"")+` Цена: ${$("pr").textContent}.`:"Здравствуйте! Хочу заказать буст Faceit.";
  $("ord").href="https://t.me/"+TG+"?text="+encodeURIComponent(txt)}
@@ -182,7 +183,7 @@ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>setT(b.datase
 document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",()=>setT(a.dataset.go)));
 ["r1","r2","lv","o1","o2","o3"].forEach(i=>$(i).addEventListener("input",calc));
 setT("elo");
-const items=[["Faceit ЭЛО","от 2,5 ₽/эло"],["Сезонная калибровка","92–350 ₽/победа"],["Старт","за 10 минут"],["Возврат","до 100%"]];
+const items=[["Faceit ЭЛО","от 2,5 ₽ / 13,7 ₸ за ЭЛО"],["Сезонная калибровка","92–350 ₽ / 503–1 915 ₸ за победу"],["Старт","за 10 минут"],["Возврат","до 100%"]];
 const h=items.map(x=>`<span><b>${x[0]}</b> <em>${x[1]}</em></span>`).join("");$("tk").innerHTML=h+h;
 document.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n;let s=0;const st=Math.max(1,n/50);const t=setInterval(()=>{s+=st;if(s>=n){s=n;clearInterval(t)}e.textContent=fmt(s)+"+"},25)});
 </script>
